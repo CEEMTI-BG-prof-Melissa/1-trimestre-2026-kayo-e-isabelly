@@ -6,54 +6,43 @@ const USUARIO_ADMIN = "teresinha";
 const SENHA_ADMIN = "CEEMTIBG";
 
 const DIAS = [
-    "Segunda", "Terça", "Quarta", "Quinta", "Sexta"
+    "Segunda",
+    "Terça",
+    "Quarta",
+    "Quinta",
+    "Sexta"
 ];
 
 const HORARIOS = [
-    "07:30 - 08:20", "08:20 - 09:10", "09:30 - 10:20", "10:20 - 11:10", "11:10 - 12:00", "13:20 - 14:10", "14:10 - 15:00", "15:20 - 16:10", "16:10 - 17:00"
-
+    "07:30 - 08:20",
+    "08:20 - 09:10",
+    "09:30 - 10:20",
+    "10:20 - 11:10",
+    "11:10 - 12:00",
+    "13:20 - 14:10",
+    "14:10 - 15:00",
+    "15:20 - 16:10",
+    "16:10 - 17:00"
 ];
 
-const TURMAS = ["1°|01-EMI ANC", "1°|02-EMI ANC", "1°|01-EMI IPI", "1°|02-EMI IPI", "1°|01-EMI RDC", "2°|01-EMI MCN", "2°|01-EMI ANC", "2°|02-EMI ANC", "2°|01-EMI AIPI", "2°|02-EMI AIPI", "2°|02-EMI MSI", "3°|01-EMI ESP", "3°|01-EMI ANC", "3°|01-EMI IPI", "3°|02-EMI IPI", "3°|01-EMI MSI"];
-
-// =====================================
-// PROFESSORES CADASTRADOS
-// =====================================
-
-const CHAVE_PROFESSORES = "professoresEscolares";
-
-let PROFESSORES = carregarProfessores();
-
-function carregarProfessores() {
-    const dados = localStorage.getItem(CHAVE_PROFESSORES);
-
-    if (!dados) {
-        return [];
-    }
-
-    try {
-        const professores = JSON.parse(dados);
-
-        if (!Array.isArray(professores)) {
-            return [];
-        }
-
-        return professores.filter(
-            nome => typeof nome === "string"
-        );
-
-    } catch (erro) {
-        console.error("Erro ao carregar professores:", erro);
-        return [];
-    }
-}
-
-function salvarProfessores() {
-    localStorage.setItem(
-        CHAVE_PROFESSORES,
-        JSON.stringify(PROFESSORES)
-    );
-}
+const TURMAS = [
+    "1°|01-EMI ANC",
+    "1°|02-EMI ANC",
+    "1°|01-EMI IPI",
+    "1°|02-EMI IPI",
+    "1°|01-EMI RDC",
+    "2°|01-EMI MCN",
+    "2°|01-EMI ANC",
+    "2°|02-EMI ANC",
+    "2°|01-EMI IPI",
+    "2°|02-EMI IPI",
+    "2°|02-EMI MSI",
+    "3°|01-EMI ESP",
+    "3°|01-EMI ANC",
+    "3°|01-EMI IPI",
+    "3°|02-EMI IPI",
+    "3°|01-EMI MSI"
+];
 
 const SALAS = [
     "Sala 01",
@@ -62,132 +51,14 @@ const SALAS = [
     "Sala 04",
     "Sala 05",
     "Sala 06",
-    "Sala 07",
-    "Sala 08",
-    "Sala 09",
-    "Sala 10",
-    "Sala 11",
-    "Sala 12",
-    "Sala 13",
-    "Lied 01",
-    "Lied 02",
-    "Sala de PV",
-    "Salão de artes",
-    "Laboratório de Biologia/Química",
-    "Laboratório Análises Clínicas",
-    "Laboratório de Matemática/Física",
-    "Laboratório de Manutenção",
-    "Auditório",
-    "Biblioteca",
-    "Quadra",
-    "AEE",
-
+    "Laboratório 01",
+    "Laboratório 02"
 ];
-// =====================================
-// MATÉRIAS CADASTRADAS
-// =====================================
 
-const CHAVE_MATERIAS = "materiasEscolares";
-
-let MATERIAS = carregarMaterias();
-
-function carregarMaterias() {
-    const dados = localStorage.getItem(CHAVE_MATERIAS);
-
-    if (!dados) return [];
-
-    try {
-        const materias = JSON.parse(dados);
-
-        if (!Array.isArray(materias)) return [];
-
-        return materias.filter(
-            materia => typeof materia === "string"
-        );
-
-    } catch (erro) {
-        console.error("Erro ao carregar matérias:", erro);
-        return [];
-    }
-}
-
-function salvarMaterias() {
-    localStorage.setItem(
-        CHAVE_MATERIAS,
-        JSON.stringify(MATERIAS)
-    );
-}
+// Chaves utilizadas no armazenamento
 const CHAVE_STORAGE = "horariosEscolares";
-// =====================================
-// ATUALIZAR LISTAS DO EDITOR
-// =====================================
-
-function preencherSelect(select, itens, textoInicial, valorAtual = "") {
-
-    select.innerHTML = "";
-
-    const opcaoInicial = document.createElement("option");
-    opcaoInicial.value = "";
-    opcaoInicial.textContent = textoInicial;
-
-    select.appendChild(opcaoInicial);
-
-    const lista = [...itens];
-
-    // Mantém valores de horários antigos que não estejam
-    // cadastrados atualmente, para não perder os dados.
-    if (
-        valorAtual &&
-        !lista.some(item =>
-            normalizarTexto(item) === normalizarTexto(valorAtual)
-        )
-    ) {
-        lista.push(valorAtual);
-    }
-
-    lista.sort((a, b) => a.localeCompare(b, "pt-BR"));
-
-    lista.forEach(item => {
-        const opcao = document.createElement("option");
-
-        opcao.value = item;
-        opcao.textContent = item;
-
-        select.appendChild(opcao);
-    });
-
-    select.value = valorAtual;
-}
-
-function atualizarListasEditor() {
-
-    const aulaAtual = obterAula(
-        celulaSelecionada.turma,
-        celulaSelecionada.dia,
-        celulaSelecionada.aula
-    );
-
-    preencherSelect(
-        materiaInput,
-        MATERIAS,
-        "Selecione a matéria",
-        aulaAtual?.materia || ""
-    );
-
-    preencherSelect(
-        professorInput,
-        PROFESSORES,
-        "Selecione o professor",
-        aulaAtual?.professor || ""
-    );
-
-    preencherSelect(
-        salaInput,
-        SALAS,
-        "Selecione a sala",
-        aulaAtual?.sala || ""
-    );
-}
+const CHAVE_PROFESSORES = "professoresEscolares";
+const CHAVE_MATERIAS = "materiasEscolares";
 
 // =====================================
 // ELEMENTOS HTML
@@ -218,22 +89,112 @@ const materiaInput = document.getElementById("materia");
 const professorInput = document.getElementById("professor");
 const salaInput = document.getElementById("sala");
 
-// =====================================
-// DADOS E ESTADO DO SISTEMA
-// =====================================
+// Cadastro de professores
+const formProfessor = document.getElementById("formProfessor");
+const nomeProfessorInput = document.getElementById("nomeProfessor");
 
-let horarios = carregarHorarios();
+const listaCadastroProfessores = document.getElementById(
+    "listaCadastroProfessores"
+);
+
+const mensagemProfessor = document.getElementById(
+    "mensagemProfessor"
+);
+
+const totalProfessores = document.getElementById(
+    "totalProfessores"
+);
+
+// Cadastro de matérias
+const formMateria = document.getElementById("formMateria");
+const nomeMateriaInput = document.getElementById("nomeMateria");
+
+const listaCadastroMaterias = document.getElementById(
+    "listaCadastroMaterias"
+);
+
+const mensagemMateria = document.getElementById(
+    "mensagemMateria"
+);
+
+const totalMaterias = document.getElementById(
+    "totalMaterias"
+);
+
+// =====================================
+// DADOS E ESTADO
+// =====================================
 
 let administradorLogado = false;
 
 let celulaSelecionada = {
-    turma: "1°|01-EMI ANC",
+    turma: TURMAS[0],
     dia: 0,
     aula: 0
 };
 
 // =====================================
-// CRIAR E CARREGAR DADOS
+// FUNÇÕES DE ARMAZENAMENTO
+// =====================================
+
+function carregarLista(chave) {
+    const dados = localStorage.getItem(chave);
+
+    if (!dados) {
+        return [];
+    }
+
+    try {
+        const lista = JSON.parse(dados);
+
+        if (!Array.isArray(lista)) {
+            return [];
+        }
+
+        return lista.filter(
+            item => typeof item === "string"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao carregar lista:", erro);
+        return [];
+    }
+}
+
+function salvarLista(chave, lista) {
+    localStorage.setItem(
+        chave,
+        JSON.stringify(lista)
+    );
+}
+
+// Professores
+let PROFESSORES = carregarLista(CHAVE_PROFESSORES);
+
+// Matérias
+let MATERIAS = carregarLista(CHAVE_MATERIAS);
+
+function salvarProfessores() {
+    salvarLista(CHAVE_PROFESSORES, PROFESSORES);
+}
+
+function salvarMaterias() {
+    salvarLista(CHAVE_MATERIAS, MATERIAS);
+}
+
+// =====================================
+// NORMALIZAR TEXTO
+// =====================================
+
+function normalizarTexto(texto) {
+    return String(texto || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
+// =====================================
+// CRIAR HORÁRIOS VAZIOS
 // =====================================
 
 function criarHorariosVazios() {
@@ -242,7 +203,7 @@ function criarHorariosVazios() {
     TURMAS.forEach(turma => {
         dados[turma] = {};
 
-        for (let dia = 0; dia < 5; dia++) {
+        for (let dia = 0; dia < DIAS.length; dia++) {
             dados[turma][dia] = {};
 
             for (let aula = 0; aula < HORARIOS.length; aula++) {
@@ -253,6 +214,10 @@ function criarHorariosVazios() {
 
     return dados;
 }
+
+// =====================================
+// CARREGAR HORÁRIOS
+// =====================================
 
 function carregarHorarios() {
     const dadosSalvos = localStorage.getItem(CHAVE_STORAGE);
@@ -270,12 +235,22 @@ function carregarHorarios() {
 
                 TURMAS.forEach(turma => {
                     if (dados[turma]) {
-                        vazios[turma] = dados[turma];
+                        for (let dia = 0; dia < DIAS.length; dia++) {
+                            for (
+                                let aula = 0;
+                                aula < HORARIOS.length;
+                                aula++
+                            ) {
+                                vazios[turma][dia][aula] =
+                                    dados[turma]?.[dia]?.[aula] || null;
+                            }
+                        }
                     }
                 });
 
                 return vazios;
             }
+
         } catch (erro) {
             console.error("Erro ao carregar horários:", erro);
         }
@@ -283,6 +258,8 @@ function carregarHorarios() {
 
     return criarHorariosVazios();
 }
+
+let horarios = carregarHorarios();
 
 function salvarHorarios() {
     localStorage.setItem(
@@ -292,7 +269,32 @@ function salvarHorarios() {
 }
 
 // =====================================
-// NAVEGAÇÃO ENTRE AS ÁREAS
+// PREENCHER LISTA DE TURMAS
+// =====================================
+
+function preencherTurmas() {
+    filtroTurma.innerHTML = "";
+    turmaGerenciador.innerHTML = "";
+
+    TURMAS.forEach(turma => {
+        const opcaoPublica = document.createElement("option");
+        opcaoPublica.value = turma;
+        opcaoPublica.textContent = turma;
+
+        const opcaoGerenciador = document.createElement("option");
+        opcaoGerenciador.value = turma;
+        opcaoGerenciador.textContent = turma;
+
+        filtroTurma.appendChild(opcaoPublica);
+        turmaGerenciador.appendChild(opcaoGerenciador);
+    });
+
+    filtroTurma.value = TURMAS[0];
+    turmaGerenciador.value = TURMAS[0];
+}
+
+// =====================================
+// NAVEGAÇÃO
 // =====================================
 
 function mostrarPublico() {
@@ -309,6 +311,7 @@ function mostrarLogin() {
     areaGerenciador.classList.add("escondido");
 
     mensagemLogin.textContent = "";
+    mensagemLogin.className = "mensagem";
 }
 
 function mostrarGerenciador() {
@@ -317,8 +320,10 @@ function mostrarGerenciador() {
     areaGerenciador.classList.remove("escondido");
 
     renderizarGerenciador();
+    carregarEditor();
 }
 
+// Botões de navegação
 document.getElementById("btnPublico").addEventListener(
     "click",
     mostrarPublico
@@ -356,12 +361,14 @@ formLogin.addEventListener("submit", function(event) {
         formLogin.reset();
 
         mostrarGerenciador();
+
     } else {
         mensagemLogin.textContent = "Usuário ou senha incorretos.";
         mensagemLogin.className = "mensagem erro";
     }
 });
 
+// Sair do gerenciador
 document.getElementById("btnSair").addEventListener(
     "click",
     function() {
@@ -371,16 +378,19 @@ document.getElementById("btnSair").addEventListener(
 );
 
 // =====================================
-// FUNÇÕES DA GRADE
+// OBTER UMA AULA
 // =====================================
 
 function obterAula(turma, dia, aula) {
     return horarios[turma]?.[dia]?.[aula] || null;
 }
 
+// =====================================
+// CRIAR CÉLULA DA GRADE
+// =====================================
+
 function criarCelula(aula, turma, dia, numeroAula, modo) {
     const td = document.createElement("td");
-
     const botao = document.createElement("button");
 
     botao.type = "button";
@@ -407,6 +417,446 @@ function criarCelula(aula, turma, dia, numeroAula, modo) {
         td.classList.add("disponivel");
 
         const vazio = document.createElement("span");
+        vazio.className = "horario-vazio";
+        vazio.textContent = "Disponível";
+
+        botao.appendChild(vazio);
+    }
+
+    if (modo === "gerenciador") {
+        botao.addEventListener("click", function() {
+            selecionarCelula(turma, dia, numeroAula);
+        });
+
+        if (
+            celulaSelecionada.turma === turma &&
+            celulaSelecionada.dia === dia &&
+            celulaSelecionada.aula === numeroAula
+        ) {
+            td.classList.add("selecionado");
+        }
+    }
+
+    td.appendChild(botao);
+
+    return td;
+}
+
+// =====================================
+// CABEÇALHO DA GRADE
+// =====================================
+
+function criarCabecalho(tabela) {
+    const thead = document.createElement("thead");
+    const linha = document.createElement("tr");
+
+    const thHorario = document.createElement("th");
+    thHorario.textContent = "Aula";
+
+    linha.appendChild(thHorario);
+
+    DIAS.forEach(dia => {
+        const th = document.createElement("th");
+        th.textContent = dia;
+
+        linha.appendChild(th);
+    });
+
+    thead.appendChild(linha);
+    tabela.appendChild(thead);
+}
+
+// =====================================
+// RENDERIZAR GRADE
+// =====================================
+
+function renderizarGrade(tabela, turma, modo) {
+    tabela.innerHTML = "";
+
+    criarCabecalho(tabela);
+
+    const tbody = document.createElement("tbody");
+
+    HORARIOS.forEach((horario, numeroAula) => {
+        const linha = document.createElement("tr");
+
+        const th = document.createElement("th");
+
+        th.textContent = `${numeroAula + 1}ª aula`;
+
+        const pequeno = document.createElement("small");
+        pequeno.textContent = horario;
+
+        th.appendChild(document.createElement("br"));
+        th.appendChild(pequeno);
+
+        linha.appendChild(th);
+
+        DIAS.forEach((dia, numeroDia) => {
+            const aula = obterAula(
+                turma,
+                numeroDia,
+                numeroAula
+            );
+
+            const celula = criarCelula(
+                aula,
+                turma,
+                numeroDia,
+                numeroAula,
+                modo
+            );
+
+            linha.appendChild(celula);
+        });
+
+        tbody.appendChild(linha);
+    });
+
+    tabela.appendChild(tbody);
+}
+
+// =====================================
+// VISUALIZAÇÃO PÚBLICA
+// =====================================
+
+function renderizarPublico() {
+    const turma = filtroTurma.value;
+
+    renderizarGrade(
+        tabelaPublica,
+        turma,
+        "publico"
+    );
+}
+
+filtroTurma.addEventListener(
+    "change",
+    renderizarPublico
+);
+
+// =====================================
+// RENDERIZAR GERENCIADOR
+// =====================================
+
+function renderizarGerenciador() {
+    const turma = turmaGerenciador.value;
+
+    renderizarGrade(
+        tabelaGerenciador,
+        turma,
+        "gerenciador"
+    );
+
+    renderizarCadastroProfessores();
+    renderizarCadastroMaterias();
+
+    atualizarDisponibilidade();
+    atualizarListasEditor();
+}
+
+// =====================================
+// ALTERAÇÃO DE TURMA, DIA E AULA
+// =====================================
+
+turmaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.turma = turmaGerenciador.value;
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+diaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.dia = Number(diaGerenciador.value);
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+aulaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.aula = Number(aulaGerenciador.value);
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+// =====================================
+// SELECIONAR CÉLULA
+// =====================================
+
+function selecionarCelula(turma, dia, aula) {
+    if (!administradorLogado) {
+        mostrarLogin();
+        return;
+    }
+
+    celulaSelecionada = {
+        turma,
+        dia,
+        aula
+    };
+
+    turmaGerenciador.value = turma;
+    diaGerenciador.value = dia;
+    aulaGerenciador.value = aula;
+
+    renderizarGerenciador();
+    carregarEditor();
+}
+
+// =====================================
+// PREENCHER SELECTS DO EDITOR
+// =====================================
+
+function preencherSelect(select, itens, textoInicial, valorAtual = "") {
+    select.innerHTML = "";
+
+    const opcaoInicial = document.createElement("option");
+
+    opcaoInicial.value = "";
+    opcaoInicial.textContent = textoInicial;
+
+    select.appendChild(opcaoInicial);
+
+    const lista = [...itens];
+
+    // Preserva valores de horários antigos que não estejam
+    // mais cadastrados nas listas.
+    if (
+        valorAtual &&
+        !lista.some(item =>
+            normalizarTexto(item) === normalizarTexto(valorAtual)
+        )
+    ) {
+        lista.push(valorAtual);
+    }
+
+    lista.sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+    );
+
+    lista.forEach(item => {
+        const opcao = document.createElement("option");
+
+        opcao.value = item;
+        opcao.textContent = item;
+
+        select.appendChild(opcao);
+    });
+
+    select.value = valorAtual;
+}
+
+// =====================================
+// ATUALIZAR LISTAS DO EDITOR
+// =====================================
+
+function atualizarListasEditor() {
+    const aulaAtual = obterAula(
+        celulaSelecionada.turma,
+        celulaSelecionada.dia,
+        celulaSelecionada.aula
+    );
+
+    preencherSelect(
+        materiaInput,
+        MATERIAS,
+        "Selecione a matéria",
+        aulaAtual?.materia || ""
+    );
+
+    preencherSelect(
+        professorInput,
+        PROFESSORES,
+        "Selecione o professor",
+        aulaAtual?.professor || ""
+    );
+
+    preencherSelect(
+        salaInput,
+        SALAS,
+        "Selecione a sala",
+        aulaAtual?.sala || ""
+    );
+}
+
+// =====================================
+// CARREGAR EDITOR
+// =====================================
+
+function carregarEditor() {
+    const { turma, dia, aula } = celulaSelecionada;
+
+    const aulaAtual = obterAula(turma, dia, aula);
+
+    tituloEditor.textContent =
+        `${turma} | ${DIAS[dia]} | ${aula + 1}ª aula`;
+
+    atualizarListasEditor();
+
+    mensagemEditor.textContent = "";
+    mensagemEditor.className = "mensagem";
+}
+
+// =====================================
+// VERIFICAR CONFLITOS
+// =====================================
+
+function verificarConflito(novaAula) {
+    const { turma, dia, aula } = celulaSelecionada;
+
+    for (const outraTurma of TURMAS) {
+        const aulaExistente = obterAula(
+            outraTurma,
+            dia,
+            aula
+        );
+
+        if (!aulaExistente) {
+            continue;
+        }
+
+        // Ignora a própria célula que está sendo editada.
+        if (outraTurma === turma) {
+            continue;
+        }
+
+        const mesmoProfessor =
+            normalizarTexto(aulaExistente.professor) ===
+            normalizarTexto(novaAula.professor);
+
+        const mesmaSala =
+            normalizarTexto(aulaExistente.sala) ===
+            normalizarTexto(novaAula.sala);
+
+        if (mesmoProfessor) {
+            return `Conflito: o professor ${novaAula.professor} já está em outra turma nesse horário.`;
+        }
+
+        if (mesmaSala) {
+            return `Conflito: a sala ${novaAula.sala} já está ocupada nesse horário.`;
+        }
+    }
+
+    return null;
+}
+
+// =====================================
+// SALVAR AULA
+// =====================================
+
+formAula.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!administradorLogado) {
+        mostrarLogin();
+        return;
+    }
+
+    const materia = materiaInput.value;
+    const professor = professorInput.value;
+    const sala = salaInput.value;
+
+    if (!materia || !professor || !sala) {
+        mostrarMensagem(
+            "Selecione uma matéria, um professor e uma sala.",
+            "erro"
+        );
+
+        return;
+    }
+
+    const novaAula = {
+        materia,
+        professor,
+        sala
+    };
+
+    const conflito = verificarConflito(novaAula);
+
+    if (conflito) {
+        mostrarMensagem(conflito, "erro");
+        return;
+    }
+
+    const { turma, dia, aula } = celulaSelecionada;
+
+    horarios[turma][dia][aula] = novaAula;
+
+    salvarHorarios();
+
+    renderizarGerenciador();
+    carregarEditor();
+
+    mostrarMensagem(
+        "Aula salva com sucesso!",
+        "sucesso"
+    );
+});
+
+// =====================================
+// MENSAGEM DO EDITOR
+// =====================================
+
+function mostrarMensagem(texto, tipo) {
+    mensagemEditor.textContent = texto;
+    mensagemEditor.className = `mensagem ${tipo}`;
+}
+
+// =====================================
+// LIMPAR UMA CÉLULA
+// =====================================
+
+document.getElementById("btnLimpar").addEventListener(
+    "click",
+    function() {
+        if (!administradorLogado) return;
+
+        const { turma, dia, aula } = celulaSelecionada;
+
+        horarios[turma][dia][aula] = null;
+
+        salvarHorarios();
+
+        renderizarGerenciador();
+        carregarEditor();
+
+        mostrarMensagem(
+            "Horário limpo com sucesso!",
+            "sucesso"
+        );
+    }
+);
+
+// =====================================
+// EXPORTAR HORÁRIOS
+// =====================================
+
+document.getElementById("btnExportar").addEventListener(
+    "click",
+    function() {
+        if (!administradorLogado) return;
+
+        const arquivo = new Blob(
+            [JSON.stringify(horarios, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(arquivo);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.do       const vazio = document.createElement("span");
         vazio.className = "horario-vazio";
         vazio.textContent = "Disponível";
 
