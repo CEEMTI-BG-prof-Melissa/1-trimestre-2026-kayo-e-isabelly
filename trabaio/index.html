@@ -300,6 +300,48 @@
                 </div>
             
             </section>
+            <!-- CADASTRO DE MATÉRIAS -->
+<section class="cadastro-professores">
+
+    <div class="cadastro-topo">
+        <div>
+            <h3>Matérias cadastradas</h3>
+            <p>Cadastre ou remova matérias do sistema.</p>
+        </div>
+
+        <span id="totalMaterias" class="contador">0</span>
+    </div>
+
+    <form id="formMateria" class="form-professor">
+        <input
+            type="text"
+            id="nomeMateria"
+            placeholder="Nome da matéria"
+            required
+            maxlength="100"
+        >
+
+        <button type="submit" class="botao">
+            + Cadastrar
+        </button>
+    </form>
+
+    <p id="mensagemMateria" class="mensagem"></p>
+
+    <div class="lista-professores-container">
+        <table class="tabela-professores">
+            <thead>
+                <tr>
+                    <th>Matéria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaCadastroMaterias"></tbody>
+        </table>
+    </div>
+
+</section>
             <div>
                 <label for="diaGerenciador">Dia da semana</label>
                 <select id="diaGerenciador">
@@ -341,61 +383,30 @@
                 </div>
             </div>
 
-            <form id="formAula">
+            <div class="campos">
 
-                <div class="campos">
+    <div>
+        <label for="materia">Matéria</label>
+        <select id="materia" required>
+            <option value="">Selecione a matéria</option>
+        </select>
+    </div>
 
-                    <div>
-                        <label for="materia">Matéria</label>
-                        <input
-                            type="text"
-                            id="materia"
-                            placeholder="Ex.: Matemática"
-                            required
-                        >
-                    </div>
+    <div>
+        <label for="professor">Professor</label>
+        <select id="professor" required>
+            <option value="">Selecione o professor</option>
+        </select>
+    </div>
 
-                    <div>
-                        <label for="professor">Professor</label>
-                        <input
-                            type="text"
-                            id="professor"
-                            placeholder="Nome do professor"
-                            required
-                        >
-                    </div>
+    <div>
+        <label for="sala">Sala</label>
+        <select id="sala" required>
+            <option value="">Selecione a sala</option>
+        </select>
+    </div>
 
-                    <div>
-                        <label for="sala">Sala</label>
-                        <input
-                            type="text"
-                            id="sala"
-                            placeholder="Ex.: Sala 05"
-                            required
-                        >
-                    </div>
-
-                </div>
-
-                <div class="botoes-editor">
-
-                    <button type="submit" class="botao">
-                        Salvar aula
-                    </button>
-
-                    <button
-                        type="button"
-                        id="btnLimpar"
-                        class="botao perigo"
-                    >
-                        Limpar horário
-                    </button>
-
-                </div>
-
-                <p id="mensagemEditor" class="mensagem"></p>
-
-            </form>
+            </div>
 
         </div>
 
