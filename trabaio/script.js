@@ -74,7 +74,7 @@ const SALAS = [
     "Sala de PV",
     "Salão de artes",
     "Laboratório de Biologia/Química",
-    "Laboratório Análises Clínicas"
+    "Laboratório Análises Clínicas",
     "Laboratório de Matemática/Física",
     "Laboratório de Manutenção",
     "Auditório",
