@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Horários Escolares</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -30,7 +28,7 @@
 
 <main class="container">
 
-    <!-- ÁREA PÚBLICA -->
+    <!-- VISUALIZAÇÃO PÚBLICA -->
     <section id="areaPublica">
 
         <div class="titulo-area">
@@ -39,26 +37,9 @@
                 <p>Consulte a distribuição das aulas da semana.</p>
             </div>
 
-            <div>
-                <label for="filtroTurma">Turma:</label>
-                <select id="filtroTurma">
-                    <option value="1°|01-EMI ANC">1°|01-EMI ANC</option>
-                    <option value="1°|02-EMI ANC">1°|02-EMI ANC</option>
-                    <option value="1°|01-EMI IPI">1°|01-EMI IPI</option>
-                    <option value="1°|02-EMI IPI">1°|02-EMI IPI</option>
-                    <option value="1°|01-EMI RDC">1°|01-EMI RDC</option>
-                    <option value="2°|01-EMI MCN">2°|01-EMI MCN</option>
-                    <option value="2°|01-EMI ANC">2°|01-EMI ANC</option>
-                    <option value="2°|02-EMI ANC">2°|02-EMI ANC</option>
-                    <option value="2°|01-EMI IPI">2°|01-EMI IPI</option>
-                    <option value="2°|02-EMI IPI">2°|02-EMI IPI</option>
-                    <option value="2°|02-EMI MSI">2°|02-EMI MSI</option>
-                    <option value="3°|01-EMI ESP">3°|01-EMI ESP</option>
-                    <option value="3°|01-EMI ANC">3°|01-EMI ANC</option>
-                    <option value="3°|01-EMI IPI">3°|01-EMI IPI</option>
-                    <option value="3°|02-EMI IPI">3°|02-EMI IPI</option>
-                    <option value="3°|01-EMI MSI">3°|01-EMI MSI</option>
-                </select>
+            <div class="campo-filtro">
+                <label for="filtroTurma">Turma</label>
+                <select id="filtroTurma"></select>
             </div>
         </div>
 
@@ -85,11 +66,10 @@
 
     </section>
 
-    <!-- ÁREA DE LOGIN -->
+    <!-- LOGIN -->
     <section id="areaLogin" class="painel-login escondido">
 
         <div class="cartao-login">
-
             <h2>Acesso do gerenciador</h2>
             <p>Entre para organizar os horários escolares.</p>
 
@@ -116,18 +96,16 @@
                 </button>
 
                 <p id="mensagemLogin" class="mensagem"></p>
-
             </form>
 
             <button id="voltarPublico" class="botao texto">
                 Voltar para visualização
             </button>
-
         </div>
 
     </section>
 
-    <!-- ÁREA DO GERENCIADOR -->
+    <!-- PAINEL DO GERENCIADOR -->
     <section id="areaGerenciador" class="escondido">
 
         <div class="titulo-area">
@@ -141,188 +119,255 @@
             </button>
         </div>
 
+        <!-- CONTROLES -->
         <div class="painel-controle">
-            <!-- PAINEL DE DISPONIBILIDADE -->
-<section class="disponibilidade">
 
-    <div class="disponibilidade-topo">
-
-        <div>
-            <span class="disponibilidade-etiqueta">
-                ORGANIZAÇÃO DE AULAS
-            </span>
-
-            <h3>Disponibilidade</h3>
-
-            <p id="tituloDisponibilidade">
-                Selecione um horário para consultar.
-            </p>
-        </div>
-
-        <div class="disponibilidade-icone">
-            <span>▦</span>
-        </div>
-
-    </div>
-
-    <div class="disponibilidade-listas">
-
-        <!-- PROFESSORES -->
-        <div class="card-disponibilidade">
-
-            <div class="card-disponibilidade-topo">
-
-                <div class="icone-card professores">
-                    <span>♙</span>
-                </div>
-
-                <div class="card-titulo">
-                    <h4>Professores</h4>
-                    <p>Disponíveis neste horário</p>
-                </div>
-
-                <span
-                    id="contadorProfessores"
-                    class="contador"
-                >
-                    0
-                </span>
-
-            </div>
-
-            <div class="linha-divisoria"></div>
-
-            <ul id="listaProfessores"></ul>
-
-        </div>
-
-        <!-- SALAS -->
-        <div class="card-disponibilidade">
-
-            <div class="card-disponibilidade-topo">
-
-                <div class="icone-card salas">
-                    <span>▣</span>
-                </div>
-
-                <div class="card-titulo">
-                    <h4>Salas</h4>
-                    <p>Disponíveis neste horário</p>
-                </div>
-
-                <span
-                    id="contadorSalas"
-                    class="contador"
-                >
-                    0
-                </span>
-
-            </div>
-
-            <div class="linha-divisoria"></div>
-
-            <ul id="listaSalas"></ul>
-
-        </div>
-
-    </div>
-
-    <div class="disponibilidade-rodape">
-        <span class="status-ponto"></span>
-        <p>Disponibilidade atualizada automaticamente</p>
-    </div>
-
-</section>
-
-
-            <div>
+            <div class="campo-controle">
                 <label for="turmaGerenciador">Turma</label>
-                <select id="turmaGerenciador">
-                    <option value="1°|01-EMI ANC">1°|01-EMI ANC</option>
-                    <option value="1°|02-EMI ANC">1°|02-EMI ANC</option>
-                    <option value="1°|01-EMI IPI">1°|01-EMI IPI</option>
-                    <option value="1°|02-EMI IPI">1°|02-EMI IPI</option>
-                    <option value="1°|01-EMI RDC">1°|01-EMI RDC</option>
-                    <option value="2°|01-EMI MCN">2°|01-EMI MCN</option>
-                    <option value="2°|01-EMI ANC">2°|01-EMI ANC</option>
-                    <option value="2°|02-EMI ANC">2°|02-EMI ANC</option>
-                    <option value="2°|01-EMI IPI">2°|01-EMI IPI</option>
-                    <option value="2°|02-EMI IPI">2°|02-EMI IPI</option>
-                    <option value="2°|02-EMI MSI">2°|02-EMI MSI</option>
-                    <option value="3°|01-EMI ESP">3°|01-EMI ESP</option>
-                    <option value="3°|01-EMI ANC">3°|01-EMI ANC</option>
-                    <option value="3°|01-EMI IPI">3°|01-EMI IPI</option>
-                    <option value="3°|02-EMI IPI">3°|02-EMI IPI</option>
-                    <option value="3°|01-EMI MSI">3°|01-EMI MSI</option>
+                <select id="turmaGerenciador"></select>
+            </div>
+
+            <div class="campo-controle">
+                <label for="diaGerenciador">Dia da semana</label>
+                <select id="diaGerenciador">
+                    <option value="0">Segunda-feira</option>
+                    <option value="1">Terça-feira</option>
+                    <option value="2">Quarta-feira</option>
+                    <option value="3">Quinta-feira</option>
+                    <option value="4">Sexta-feira</option>
                 </select>
             </div>
-            <!-- CADASTRO DE PROFESSORES -->
+
+            <div class="campo-controle">
+                <label for="aulaGerenciador">Aula</label>
+                <select id="aulaGerenciador">
+                    <option value="0">1ª aula</option>
+                    <option value="1">2ª aula</option>
+                    <option value="2">3ª aula</option>
+                    <option value="3">4ª aula</option>
+                    <option value="4">5ª aula</option>
+                    <option value="5">6ª aula</option>
+                    <option value="6">7ª aula</option>
+                    <option value="7">8ª aula</option>
+                    <option value="8">9ª aula</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- DISPONIBILIDADE -->
+        <section class="disponibilidade">
+
+            <div class="disponibilidade-topo">
+                <div>
+                    <h3>Disponibilidade</h3>
+                    <p id="tituloDisponibilidade">
+                        Selecione um horário para consultar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="disponibilidade-listas">
+
+                <div class="card-disponibilidade">
+                    <div class="card-disponibilidade-topo">
+                        <h4>Professores disponíveis</h4>
+                        <span id="contadorProfessores" class="contador">0</span>
+                    </div>
+
+                    <ul id="listaProfessores"></ul>
+                </div>
+
+                <div class="card-disponibilidade">
+                    <div class="card-disponibilidade-topo">
+                        <h4>Salas disponíveis</h4>
+                        <span id="contadorSalas" class="contador">0</span>
+                    </div>
+
+                    <ul id="listaSalas"></ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CADASTROS -->
+        <div class="area-cadastros">
+
+            <!-- PROFESSORES -->
             <section class="cadastro-professores">
-            
+
                 <div class="cadastro-topo">
                     <div>
                         <h3>Professores cadastrados</h3>
-                        <p>Cadastre ou remova professores do sistema.</p>
+                        <p>Cadastre ou remova professores.</p>
                     </div>
-            
-                    <span id="totalProfessores" class="contador">
-                        0
-                    </span>
+
+                    <span id="totalProfessores" class="contador">0</span>
                 </div>
-            
-                <form id="formProfessor" class="form-professor">
+
+                <form id="formProfessor" class="form-cadastro">
                     <input
                         type="text"
                         id="nomeProfessor"
                         placeholder="Nome completo do professor"
-                        required
                         maxlength="100"
+                        required
                     >
-            
+
                     <button type="submit" class="botao">
                         + Cadastrar
                     </button>
                 </form>
-            
+
                 <p id="mensagemProfessor" class="mensagem"></p>
-            
-                <div class="lista-professores-container">
-                    <table class="tabela-professores">
+
+                <div class="lista-cadastro-container">
+                    <table class="tabela-cadastro">
                         <thead>
                             <tr>
                                 <th>Professor</th>
                                 <th>Ações</th>
                             </tr>
                         </thead>
-            
+
                         <tbody id="listaCadastroProfessores"></tbody>
                     </table>
                 </div>
-            
-            </section>
-            <!-- CADASTRO DE MATÉRIAS -->
-<section class="cadastro-professores">
 
-    <div class="cadastro-topo">
-        <div>
-            <h3>Matérias cadastradas</h3>
-            <p>Cadastre ou remova matérias do sistema.</p>
+            </section>
+
+            <!-- MATÉRIAS -->
+            <section class="cadastro-professores">
+
+                <div class="cadastro-topo">
+                    <div>
+                        <h3>Matérias cadastradas</h3>
+                        <p>Cadastre ou remova matérias.</p>
+                    </div>
+
+                    <span id="totalMaterias" class="contador">0</span>
+                </div>
+
+                <form id="formMateria" class="form-cadastro">
+                    <input
+                        type="text"
+                        id="nomeMateria"
+                        placeholder="Nome da matéria"
+                        maxlength="100"
+                        required
+                    >
+
+                    <button type="submit" class="botao">
+                        + Cadastrar
+                    </button>
+                </form>
+
+                <p id="mensagemMateria" class="mensagem"></p>
+
+                <div class="lista-cadastro-container">
+                    <table class="tabela-cadastro">
+                        <thead>
+                            <tr>
+                                <th>Matéria</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaCadastroMaterias"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
         </div>
 
-        <span id="totalMaterias" class="contador">0</span>
-    </div>
+        <!-- GRADE DO GERENCIADOR -->
+        <div class="subtitulo-grade">
+            <h3>Montagem do horário</h3>
+            <p>Selecione uma célula para editar a aula.</p>
+        </div>
 
-    <form id="formMateria" class="form-professor">
-        <input
-            type="text"
-            id="nomeMateria"
-            placeholder="Nome da matéria"
-            required
-            maxlength="100"
-        >
+        <div class="grade-container">
+            <table id="tabelaGerenciador" class="grade"></table>
+        </div>
 
-        <button type="submit" class="botao">
-            + Cadastrar
+        <!-- EDITOR -->
+        <section class="editor">
+
+            <div class="editor-cabecalho">
+                <h3 id="tituloEditor">Editar aula</h3>
+                <p>Escolha uma matéria, um professor e uma sala cadastrados.</p>
+            </div>
+
+            <form id="formAula">
+
+                <div class="campos">
+
+                    <div>
+                        <label for="materia">Matéria</label>
+                        <select id="materia" required>
+                            <option value="">Selecione a matéria</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="professor">Professor</label>
+                        <select id="professor" required>
+                            <option value="">Selecione o professor</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="sala">Sala</label>
+                        <select id="sala" required>
+                            <option value="">Selecione a sala</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="botoes-editor">
+                    <button type="submit" class="botao">
+                        Salvar aula
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnLimpar"
+                        class="botao perigo"
+                    >
+                        Limpar horário
+                    </button>
+                </div>
+
+                <p id="mensagemEditor" class="mensagem"></p>
+
+            </form>
+        </section>
+
+        <!-- AÇÕES -->
+        <div class="rodape-gerenciador">
+            <button id="btnExportar" class="botao secundario">
+                Exportar horários
+            </button>
+
+            <button id="btnLimparTudo" class="botao perigo">
+                Apagar todos os horários
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Organização de Horários Escolares</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>          + Cadastrar
         </button>
     </form>
 
