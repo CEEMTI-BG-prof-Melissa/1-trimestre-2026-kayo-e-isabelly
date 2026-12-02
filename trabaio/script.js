@@ -118,6 +118,76 @@ function salvarMaterias() {
     );
 }
 const CHAVE_STORAGE = "horariosEscolares";
+// =====================================
+// ATUALIZAR LISTAS DO EDITOR
+// =====================================
+
+function preencherSelect(select, itens, textoInicial, valorAtual = "") {
+
+    select.innerHTML = "";
+
+    const opcaoInicial = document.createElement("option");
+    opcaoInicial.value = "";
+    opcaoInicial.textContent = textoInicial;
+
+    select.appendChild(opcaoInicial);
+
+    const lista = [...itens];
+
+    // Mantém valores de horários antigos que não estejam
+    // cadastrados atualmente, para não perder os dados.
+    if (
+        valorAtual &&
+        !lista.some(item =>
+            normalizarTexto(item) === normalizarTexto(valorAtual)
+        )
+    ) {
+        lista.push(valorAtual);
+    }
+
+    lista.sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    lista.forEach(item => {
+        const opcao = document.createElement("option");
+
+        opcao.value = item;
+        opcao.textContent = item;
+
+        select.appendChild(opcao);
+    });
+
+    select.value = valorAtual;
+}
+
+function atualizarListasEditor() {
+
+    const aulaAtual = obterAula(
+        celulaSelecionada.turma,
+        celulaSelecionada.dia,
+        celulaSelecionada.aula
+    );
+
+    preencherSelect(
+        materiaInput,
+        MATERIAS,
+        "Selecione a matéria",
+        aulaAtual?.materia || ""
+    );
+
+    preencherSelect(
+        professorInput,
+        PROFESSORES,
+        "Selecione o professor",
+        aulaAtual?.professor || ""
+    );
+
+    preencherSelect(
+        salaInput,
+        SALAS,
+        "Selecione a sala",
+        aulaAtual?.sala || ""
+    );
+}
 
 // =====================================
 // ELEMENTOS HTML
