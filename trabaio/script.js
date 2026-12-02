@@ -70,9 +70,18 @@ const SALAS = [
     "Sala 12",
     "Sala 13",
     "Lied 01",
-    "Lied 01",
-    "Laboratório de Biologia",
-    "Laboratório Analises Clinicas"
+    "Lied 02",
+    "Sala de PV",
+    "Salão de artes",
+    "Laboratório de Biologia/Química",
+    "Laboratório Análises Clínicas"
+    "Laboratório de Matemática/Física",
+    "Laboratório de Manutenção",
+    "Auditório",
+    "Biblioteca",
+    "Quadra",
+    "AEE",
+
 ];
 const CHAVE_STORAGE = "horariosEscolares";
 
