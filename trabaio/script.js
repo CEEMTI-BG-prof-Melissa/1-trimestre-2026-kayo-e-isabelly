@@ -83,6 +83,40 @@ const SALAS = [
     "AEE",
 
 ];
+// =====================================
+// MATÉRIAS CADASTRADAS
+// =====================================
+
+const CHAVE_MATERIAS = "materiasEscolares";
+
+let MATERIAS = carregarMaterias();
+
+function carregarMaterias() {
+    const dados = localStorage.getItem(CHAVE_MATERIAS);
+
+    if (!dados) return [];
+
+    try {
+        const materias = JSON.parse(dados);
+
+        if (!Array.isArray(materias)) return [];
+
+        return materias.filter(
+            materia => typeof materia === "string"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao carregar matérias:", erro);
+        return [];
+    }
+}
+
+function salvarMaterias() {
+    localStorage.setItem(
+        CHAVE_MATERIAS,
+        JSON.stringify(MATERIAS)
+    );
+}
 const CHAVE_STORAGE = "horariosEscolares";
 
 // =====================================
