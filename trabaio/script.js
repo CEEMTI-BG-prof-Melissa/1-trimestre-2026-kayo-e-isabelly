@@ -856,6 +856,456 @@ document.getElementById("btnExportar").addEventListener(
         const link = document.createElement("a");
 
         link.href = url;
+        link.doxtContent = aula.sala;
+
+        botao.append(materia, professor, sala);
+
+        botao.title =
+            `${aula.materia} | ${aula.professor} | ${aula.sala}`;
+
+    } else {
+        td.classList.add("disponivel");
+
+        const vazio = document.createElement("span");
+        vazio.className = "horario-vazio";
+        vazio.textContent = "Disponível";
+
+        botao.appendChild(vazio);
+    }
+
+    if (modo === "gerenciador") {
+        botao.addEventListener("click", function() {
+            selecionarCelula(turma, dia, numeroAula);
+        });
+
+        if (
+            celulaSelecionada.turma === turma &&
+            celulaSelecionada.dia === dia &&
+            celulaSelecionada.aula === numeroAula
+        ) {
+            td.classList.add("selecionado");
+        }
+    }
+
+    td.appendChild(botao);
+
+    return td;
+}
+
+// =====================================
+// CABEÇALHO DA GRADE
+// =====================================
+
+function criarCabecalho(tabela) {
+    const thead = document.createElement("thead");
+    const linha = document.createElement("tr");
+
+    const thHorario = document.createElement("th");
+    thHorario.textContent = "Aula";
+
+    linha.appendChild(thHorario);
+
+    DIAS.forEach(dia => {
+        const th = document.createElement("th");
+        th.textContent = dia;
+
+        linha.appendChild(th);
+    });
+
+    thead.appendChild(linha);
+    tabela.appendChild(thead);
+}
+
+// =====================================
+// RENDERIZAR GRADE
+// =====================================
+
+function renderizarGrade(tabela, turma, modo) {
+    tabela.innerHTML = "";
+
+    criarCabecalho(tabela);
+
+    const tbody = document.createElement("tbody");
+
+    HORARIOS.forEach((horario, numeroAula) => {
+        const linha = document.createElement("tr");
+
+        const th = document.createElement("th");
+
+        th.textContent = `${numeroAula + 1}ª aula`;
+
+        const pequeno = document.createElement("small");
+        pequeno.textContent = horario;
+
+        th.appendChild(document.createElement("br"));
+        th.appendChild(pequeno);
+
+        linha.appendChild(th);
+
+        DIAS.forEach((dia, numeroDia) => {
+            const aula = obterAula(
+                turma,
+                numeroDia,
+                numeroAula
+            );
+
+            const celula = criarCelula(
+                aula,
+                turma,
+                numeroDia,
+                numeroAula,
+                modo
+            );
+
+            linha.appendChild(celula);
+        });
+
+        tbody.appendChild(linha);
+    });
+
+    tabela.appendChild(tbody);
+}
+
+// =====================================
+// VISUALIZAÇÃO PÚBLICA
+// =====================================
+
+function renderizarPublico() {
+    const turma = filtroTurma.value;
+
+    renderizarGrade(
+        tabelaPublica,
+        turma,
+        "publico"
+    );
+}
+
+filtroTurma.addEventListener(
+    "change",
+    renderizarPublico
+);
+
+// =====================================
+// RENDERIZAR GERENCIADOR
+// =====================================
+
+function renderizarGerenciador() {
+    const turma = turmaGerenciador.value;
+
+    renderizarGrade(
+        tabelaGerenciador,
+        turma,
+        "gerenciador"
+    );
+
+    renderizarCadastroProfessores();
+    renderizarCadastroMaterias();
+
+    atualizarDisponibilidade();
+    atualizarListasEditor();
+}
+
+// =====================================
+// ALTERAÇÃO DE TURMA, DIA E AULA
+// =====================================
+
+turmaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.turma = turmaGerenciador.value;
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+diaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.dia = Number(diaGerenciador.value);
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+aulaGerenciador.addEventListener(
+    "change",
+    function() {
+        celulaSelecionada.aula = Number(aulaGerenciador.value);
+
+        renderizarGerenciador();
+        carregarEditor();
+    }
+);
+
+// =====================================
+// SELECIONAR CÉLULA
+// =====================================
+
+function selecionarCelula(turma, dia, aula) {
+    if (!administradorLogado) {
+        mostrarLogin();
+        return;
+    }
+
+    celulaSelecionada = {
+        turma,
+        dia,
+        aula
+    };
+
+    turmaGerenciador.value = turma;
+    diaGerenciador.value = dia;
+    aulaGerenciador.value = aula;
+
+    renderizarGerenciador();
+    carregarEditor();
+}
+
+// =====================================
+// PREENCHER SELECTS DO EDITOR
+// =====================================
+
+function preencherSelect(select, itens, textoInicial, valorAtual = "") {
+    select.innerHTML = "";
+
+    const opcaoInicial = document.createElement("option");
+
+    opcaoInicial.value = "";
+    opcaoInicial.textContent = textoInicial;
+
+    select.appendChild(opcaoInicial);
+
+    const lista = [...itens];
+
+    // Preserva valores de horários antigos que não estejam
+    // mais cadastrados nas listas.
+    if (
+        valorAtual &&
+        !lista.some(item =>
+            normalizarTexto(item) === normalizarTexto(valorAtual)
+        )
+    ) {
+        lista.push(valorAtual);
+    }
+
+    lista.sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+    );
+
+    lista.forEach(item => {
+        const opcao = document.createElement("option");
+
+        opcao.value = item;
+        opcao.textContent = item;
+
+        select.appendChild(opcao);
+    });
+
+    select.value = valorAtual;
+}
+
+// =====================================
+// ATUALIZAR LISTAS DO EDITOR
+// =====================================
+
+function atualizarListasEditor() {
+    const aulaAtual = obterAula(
+        celulaSelecionada.turma,
+        celulaSelecionada.dia,
+        celulaSelecionada.aula
+    );
+
+    preencherSelect(
+        materiaInput,
+        MATERIAS,
+        "Selecione a matéria",
+        aulaAtual?.materia || ""
+    );
+
+    preencherSelect(
+        professorInput,
+        PROFESSORES,
+        "Selecione o professor",
+        aulaAtual?.professor || ""
+    );
+
+    preencherSelect(
+        salaInput,
+        SALAS,
+        "Selecione a sala",
+        aulaAtual?.sala || ""
+    );
+}
+
+// =====================================
+// CARREGAR EDITOR
+// =====================================
+
+function carregarEditor() {
+    const { turma, dia, aula } = celulaSelecionada;
+
+    const aulaAtual = obterAula(turma, dia, aula);
+
+    tituloEditor.textContent =
+        `${turma} | ${DIAS[dia]} | ${aula + 1}ª aula`;
+
+    atualizarListasEditor();
+
+    mensagemEditor.textContent = "";
+    mensagemEditor.className = "mensagem";
+}
+
+// =====================================
+// VERIFICAR CONFLITOS
+// =====================================
+
+function verificarConflito(novaAula) {
+    const { turma, dia, aula } = celulaSelecionada;
+
+    for (const outraTurma of TURMAS) {
+        const aulaExistente = obterAula(
+            outraTurma,
+            dia,
+            aula
+        );
+
+        if (!aulaExistente) {
+            continue;
+        }
+
+        // Ignora a própria célula que está sendo editada.
+        if (outraTurma === turma) {
+            continue;
+        }
+
+        const mesmoProfessor =
+            normalizarTexto(aulaExistente.professor) ===
+            normalizarTexto(novaAula.professor);
+
+        const mesmaSala =
+            normalizarTexto(aulaExistente.sala) ===
+            normalizarTexto(novaAula.sala);
+
+        if (mesmoProfessor) {
+            return `Conflito: o professor ${novaAula.professor} já está em outra turma nesse horário.`;
+        }
+
+        if (mesmaSala) {
+            return `Conflito: a sala ${novaAula.sala} já está ocupada nesse horário.`;
+        }
+    }
+
+    return null;
+}
+
+// =====================================
+// SALVAR AULA
+// =====================================
+
+formAula.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!administradorLogado) {
+        mostrarLogin();
+        return;
+    }
+
+    const materia = materiaInput.value;
+    const professor = professorInput.value;
+    const sala = salaInput.value;
+
+    if (!materia || !professor || !sala) {
+        mostrarMensagem(
+            "Selecione uma matéria, um professor e uma sala.",
+            "erro"
+        );
+
+        return;
+    }
+
+    const novaAula = {
+        materia,
+        professor,
+        sala
+    };
+
+    const conflito = verificarConflito(novaAula);
+
+    if (conflito) {
+        mostrarMensagem(conflito, "erro");
+        return;
+    }
+
+    const { turma, dia, aula } = celulaSelecionada;
+
+    horarios[turma][dia][aula] = novaAula;
+
+    salvarHorarios();
+
+    renderizarGerenciador();
+    carregarEditor();
+
+    mostrarMensagem(
+        "Aula salva com sucesso!",
+        "sucesso"
+    );
+});
+
+// =====================================
+// MENSAGEM DO EDITOR
+// =====================================
+
+function mostrarMensagem(texto, tipo) {
+    mensagemEditor.textContent = texto;
+    mensagemEditor.className = `mensagem ${tipo}`;
+}
+
+// =====================================
+// LIMPAR UMA CÉLULA
+// =====================================
+
+document.getElementById("btnLimpar").addEventListener(
+    "click",
+    function() {
+        if (!administradorLogado) return;
+
+        const { turma, dia, aula } = celulaSelecionada;
+
+        horarios[turma][dia][aula] = null;
+
+        salvarHorarios();
+
+        renderizarGerenciador();
+        carregarEditor();
+
+        mostrarMensagem(
+            "Horário limpo com sucesso!",
+            "sucesso"
+        );
+    }
+);
+
+// =====================================
+// EXPORTAR HORÁRIOS
+// =====================================
+
+document.getElementById("btnExportar").addEventListener(
+    "click",
+    function() {
+        if (!administradorLogado) return;
+
+        const arquivo = new Blob(
+            [JSON.stringify(horarios, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(arquivo);
+
+        const link = document.createElement("a");
+
+        link.href = url;
         link.do       const vazio = document.createElement("span");
         vazio.className = "horario-vazio";
         vazio.textContent = "Disponível";
